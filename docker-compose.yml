@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  flow360:
+    image: username/flow360:1.0.0
+    ports:
+      - "3000:80"
+    restart: always
+
+  flow360-api:
+    image: username/flow360-api:1.0.0
+    ports:
+      - "8000:8000"
+    restart: always
+    environment:
+      MYSQL_HOST: mysql
+      REDIS_HOST: redis
+      JWT_SECRET: ${JWT_SECRET}
+
+  mysql:
+    image: mysql:8
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_DATABASE: flow360
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7
+    restart: always
+    volumes:
+      - redis_data:/data
+
+volumes:
+  mysql_data:
+  redis_data:
